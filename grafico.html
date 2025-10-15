@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crescimento do Engajamento</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #ACD7F2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  .btn-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .btn-container button {
+    background-color: #88BBBB;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .btn-container button.active {
+    background-color: #535925;
+    color: white;
+  }
+
+  canvas {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 80%;
+    margin-top: 20px;
+  }
+
+  th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+    
+  }
+
+  th {
+    background-color: #535925;
+  }
+  .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        text-decoration: none;
+        }
+    .voltar img{
+        width: 20px;
+        height: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h2>CRESCIMENTO DO ENGAJAMENTO</h2>
+  <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+<div class="btn-container">
+  <button id="btnAnual" class="active">ANUAL</button>
+  <button id="btnMensal">MENSAL</button>
+  <button id="btnSemanal">SEMANAL</button>
+</div>
+
+<canvas id="grafico" width="400" height="250"></canvas>
+
+<table>
+  <tr><th>DATA</th><th>TIPO DE INTERAÇÃO</th><th>QTDE</th></tr>
+  <tr><td>10/08/2025</td><td>REGISTRO DE MANUTENÇÃO</td><td>6</td></tr>
+  <tr><td>10/08/2025</td><td>EVENTO CRIADO</td><td>2</td></tr>
+</table>
+
+<script>
+  const ctx = document.getElementById('grafico').getContext('2d');
+
+  // dados base
+  const datasets = {
+    anual: [120, 140, 200, 250, 300],
+    mensal: [20, 30, 25, 40, 35],
+    semanal: [5, 8, 6, 9, 10]
+  };
+
+  let grafico = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['JAN', 'FEV', 'MAR', 'ABR', 'MAI'],
+      datasets: [{
+        label: 'Engajamento',
+        data: datasets.anual,
+        borderColor: '#000',
+        tension: 0.3,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+
+  function atualizarGrafico(tipo) {
+    grafico.data.datasets[0].data = datasets[tipo];
+    grafico.update();
+  }
+
+  const botoes = document.querySelectorAll('.btn-container button');
+  botoes.forEach(btn => {
+    btn.addEventListener('click', () => {
+      botoes.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tipo = btn.id.replace('btn', '').toLowerCase();
+      atualizarGrafico(tipo);
+    });
+  });
+</script>
+
+</body>
+</html>

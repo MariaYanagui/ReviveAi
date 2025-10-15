@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Desempenho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="voltar.png" alt="Voltar" class="voltar" onclick="history.back()">
+    </div>
+    <h2>MEU DESEMPENHO</h2>
+
+    <div class="perfil">
+      <img src="ey.jpg" alt="Foto do usuário">
+      <div class="perfil-info">
+        <strong>MARIA</strong>
+        <small>PRO-PLAY</small>
+      </div>
+    </div>
+
+    <div class="stats">
+      <p>PONTOS: <strong>420</strong></p>
+      <p>NÍVEL: <strong>NÍVEL 7</strong></p>
+      <p>RANKING: <strong>6º LUGAR</strong></p>
+    </div>
+    <form action="recompensa.html" method="GET">
+      <button type="submit" class="btn">VERIFICAR RECOMPENSAS</button>
+    </form>
+    <div class="ranking-title">RANKING DA COMUNIDADE 📊</div>
+
+    <div class="ranking">
+      <div class="ranking-item">🏅 @Carlos Miguel – 845 PTS</div>
+      <div class="ranking-item">🥈 @Carlos Alberto – 765 PTS</div>
+      <div class="ranking-item">🥉 @Jessica Maria – 710 PTS</div>
+      <div class="ranking-item">4º @Nathalia Souza – 640 PTS</div>
+      <div class="ranking-item">5º @Ronaldinho – 580 PTS</div>
+      <div class="ranking-item">6º @Charlene do Amaral – 420 PTS</div>
+    </div>
+  </div>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Karla', sans-serif;
+      background-color: #a9d5f3; /* Fundo azul claro */
+      display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 70vh;
+        margin: 90px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .header img.voltar {
+      width: 24px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .container {
+      background: #1c2b1c; /* Verde escuro */
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-family: Petrona, sans-serif;
+
+    }
+
+    .perfil {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      font-family: Petrona, sans-serif;
+    }
+
+    .perfil img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      margin-right: 15px;
+    }
+
+    .perfil-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .perfil-info strong {
+      font-size: 16px;
+    }
+
+    .stats {
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-family: Petrona, sans-serif;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #6b7046; /* Verde oliva */
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      font-family: Petrona, sans-serif;
+
+    }
+
+    .btn:hover {
+      background: #555b38;
+    }
+
+    .ranking-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-family: Petrona, sans-serif;
+      text-align: center;
+    }
+
+    .ranking {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ranking-item {
+      background: #dcdcdc; /* cinza claro */
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ranking-item span {
+      font-weight: bold;
+    }
+  </style>
+</body>
+</html>

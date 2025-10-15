@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Compartilhado - Somente Visualização</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .view-only-badge {
+      display: inline-block;
+      background: #e74c3c;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .map-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      height: 80vh;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .filter-controls input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: linear-gradient(to right, #1e5799, #207cca);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      margin-right: 10px;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    #marker-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .marker-item {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .marker-item:hover { background-color: #f5f9ff; }
+
+    .marker-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #1e5799;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      #map { height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mapa Compartilhado</h1>
+    <p>Visualize todos os marcadores salvos - Modo somente leitura</p>
+    <div class="view-only-badge">MODO DE VISUALIZAÇÃO</div>
+  </header>
+
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Lista de Marcadores</h2>
+    <div class="filter-controls">
+      <input type="text" id="search-markers" placeholder="Buscar marcador..." />
+      <button id="center-map">Centralizar</button>
+      <button id="show-all">Mostrar Todos</button>
+    </div>
+    <div id="marker-list"></div>
+  </div>
+
+  <footer>
+    Mapa compartilhado para visualização usando Leaflet &copy; 2025
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Inicializa o mapa
+    const map = L.map("map").setView([-23.5505, -46.6333], 13);
+
+    // Adiciona a camada base
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const searchInput = document.getElementById("search-markers");
+    const markerList = document.getElementById("marker-list");
+    const markerColors = {
+      important: "#e74c3c",
+      interest: "#3498db",
+      landmark: "#2ecc71",
+    };
+    let allMarkers = [];
+
+    // Função para criar ícone colorido
+    function createIcon(color) {
+      return L.divIcon({
+        className: "custom-marker",
+        html: `<div style="background:${color};width:25px;height:25px;border-radius:50%;border:3px solid white;box-shadow:0 2px 5px rgba(0,0,0,0.3);"></div>`,
+        iconSize: [25, 25],
+        iconAnchor: [12, 12],
+      });
+    }
+
+    // Adiciona marcadores fixos de exemplo
+    const demoMarkers = [
+      {
+        name: "Praça da Sé",
+        address: "Praça da Sé, São Paulo - SP",
+        description: "Marco zero da cidade",
+        lat: -23.5505,
+        lng: -46.6333,
+        category: "landmark",
+      },
+      {
+        name: "Avenida Paulista",
+        address: "Avenida Paulista, São Paulo - SP",
+        description: "Principal avenida da cidade",
+        lat: -23.5631,
+        lng: -46.654,
+        category: "important",
+      },
+      {
+        name: "Parque Ibirapuera",
+        address: "Parque Ibirapuera, São Paulo - SP",
+        description: "Parque urbano mais famoso",
+        lat: -23.5872,
+        lng: -46.6586,
+        category: "interest",
+      },
+    ];
+
+    // Adiciona os marcadores ao mapa
+    demoMarkers.forEach((m) => {
+      const icon = createIcon(markerColors[m.category] || "#1e5799");
+      const marker = L.marker([m.lat, m.lng], { icon }).addTo(map);
+      marker.bindPopup(
+        `<b style="color:${markerColors[m.category]}">${m.name}</b><br>${m.address}<br>${m.description}`
+      );
+      allMarkers.push({ ...m, marker });
+    });
+
+    updateMarkerList(allMarkers);
+
+    // Atualiza lista lateral
+    function updateMarkerList(list) {
+      markerList.innerHTML = "";
+      list.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "marker-item";
+        div.innerHTML = `<div class="marker-title">${m.name}</div>
+                         <div>${m.address}</div>`;
+        div.onclick = () => {
+          map.setView([m.lat, m.lng], 16);
+          m.marker.openPopup();
+        };
+        markerList.appendChild(div);
+      });
+    }
+
+    // Filtro de busca
+    searchInput.addEventListener("input", (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtered = allMarkers.filter(
+        (m) =>
+          m.name.toLowerCase().includes(term) ||
+          m.address.toLowerCase().includes(term)
+      );
+      updateMarkerList(filtered);
+    });
+
+    // Centralizar mapa
+    document.getElementById("center-map").addEventListener("click", () => {
+      map.setView([-23.5505, -46.6333], 13);
+    });
+
+    // Mostrar todos marcadores
+    document.getElementById("show-all").addEventListener("click", () => {
+      const group = new L.featureGroup(allMarkers.map((m) => m.marker));
+      map.fitBounds(group.getBounds().pad(0.1));
+      updateMarkerList(allMarkers);
+      searchInput.value = "";
+    });
+    
+  </script>
+</body>
+</html>

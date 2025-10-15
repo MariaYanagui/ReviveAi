@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking de Participação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="inicio.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+    <div class="logo">
+      <img src="logo_versao01_preenchida.png" alt="Logo ReviveAI">
+    </div>
+    <h2>RANKING DE PARTICIPAÇÃO</h2>
+
+    <div class="ranking">
+      <div class="ranking-item">🏅 ANÔNIMO 1</div>
+      <div class="ranking-item">🥈 ANÔNIMO 2</div>
+      <div class="ranking-item">🥉 ANÔNIMO 3</div>
+      <div class="ranking-item">4º ANÔNIMO 4</div>
+      <div class="ranking-item">5º ANÔNIMO 5</div>
+      <div class="ranking-item">6º ANÔNIMO 6</div>
+      <div class="ranking-item">7º MARIA</div>
+    </div>
+    <form action="meurank.html" method="GET">
+      <button type="submit" class="btn">Meu Ranking</button>
+    </form>
+    <style>
+      body {
+        background-color: #ffffff;
+        /* Azul claro */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50vh;
+        margin: 90px;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #acd7f2;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+
+      .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 200px;
+        text-decoration: none;
+      }
+      .voltar img {
+        width: 20px;
+        height: 20px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      img {
+        width: 100px;
+        }
+
+      h2 {
+        text-align: center;
+        margin: 15px 0;
+        font-weight: 600;
+        color: #000;
+        font-family: Petrona, sans-serif;
+
+      }
+
+      .ranking {
+        width: 100%;
+        max-width: 350px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+        font-family: Petrona, sans-serif;
+
+      }
+
+      .ranking-item {
+        background: #dcdcdc;
+        /* cinza claro */
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ranking-item span {
+        font-weight: bold;
+      }
+
+      .btn {
+        display: block;
+        background: #192710;
+        margin: 10px;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        text-decoration: none;
+        transition: 0.3s;
+        font-family: Petrona, sans-serif;
+        text-align: center;
+      }
+
+      .btn:hover {
+        background: #45a049;
+        transform: scale(1.05);
+      }
+    </style>
+</head>
+</body>
+</html>

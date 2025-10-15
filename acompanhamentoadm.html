@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Poder Público</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #e5f4f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #0b3d1b;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    text-align: center;
+    margin-top: 30px;
+    color: #1a3c1a;
+  }
+
+  .form-container {
+    background-color: #fff;
+    padding: 20px;
+    margin: 20px auto;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  label {
+    display: block;
+    margin: 10px 0 5px;
+    color: #1a3c1a;
+    font-weight: bold;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  button {
+    margin-top: 15px;
+    width: 100%;
+    background-color: #0b3d1b;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background-color: #155c2a;
+  }
+
+  table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+
+  th {
+    background-color: #0b3d1b;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f8f8f8;
+  }
+
+  .status-aberto {
+    color: red;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .status-andamento {
+    color: #b8860b;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .status-resolvido {
+    color: green;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .status-select {
+    background-color: #fff;
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 3px;
+  }
+  .voltar {
+    align-self: flex-start;
+    margin-bottom: 20px;
+    color: #ACD7F2;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    }
+  .voltar img{
+    width: 20px;
+    height: 20px;
+    }
+</style>
+</head>
+<body>
+<header>Portal do Poder Público</header>
+<h2>Acompanhamento das Reclamações</h2>
+<div class="form-container">
+  <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+  <label for="nome">Nome do Cidadão:</label>
+  <input type="text" id="nome" placeholder="Ex: Maria Silva">
+
+  <label for="tipo">Tipo de Reclamação:</label>
+  <select id="tipo">
+    <option value="">Selecione</option>
+    <option value="Iluminação Pública">Iluminação Pública</option>
+    <option value="Buracos na Rua">Buracos na Rua</option>
+    <option value="Coleta de Lixo">Coleta de Lixo</option>
+  </select>
+
+  <label for="data">Data:</label>
+  <input type="date" id="data">
+
+  <button onclick="filtrar()">Consultar</button>
+</div>
+
+<table id="tabela">
+  <thead>
+    <tr>
+      <th>DATA</th>
+      <th>CIDADÃO</th>
+      <th>TIPO</th>
+      <th>DESCRIÇÃO</th>
+      <th>STATUS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-09-01</td>
+      <td>Maria Silva</td>
+      <td>Iluminação Pública</td>
+      <td>Poste sem luz na Rua X</td>
+      <td class="status-aberto" onclick="editarStatus(this)">Aberto</td>
+    </tr>
+    <tr>
+      <td>2025-08-28</td>
+      <td>João Pereira</td>
+      <td>Buracos na Rua</td>
+      <td>Vários buracos na Av. Central</td>
+      <td class="status-andamento" onclick="editarStatus(this)">Em Andamento</td>
+    </tr>
+    <tr>
+      <td>2025-08-25</td>
+      <td>Ana Costa</td>
+      <td>Coleta de Lixo</td>
+      <td>Lixo acumulado há 3 dias</td>
+      <td class="status-resolvido" onclick="editarStatus(this)">Resolvido</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  // --- FILTRO ---
+  function filtrar() {
+    const nome = document.getElementById('nome').value.toLowerCase();
+    const tipo = document.getElementById('tipo').value;
+    const data = document.getElementById('data').value;
+
+    const linhas = document.querySelectorAll("#tabela tbody tr");
+
+    linhas.forEach(linha => {
+      const nomeCelula = linha.cells[1].textContent.toLowerCase();
+      const tipoCelula = linha.cells[2].textContent;
+      const dataCelula = linha.cells[0].textContent;
+
+      const correspondeNome = nome === "" || nomeCelula.includes(nome);
+      const correspondeTipo = tipo === "" || tipoCelula === tipo;
+      const correspondeData = data === "" || dataCelula === data;
+
+      linha.style.display = (correspondeNome && correspondeTipo && correspondeData) ? "" : "none";
+    });
+  }
+
+  // --- EDIÇÃO DE STATUS ---
+  function editarStatus(celula) {
+    const statusAtual = celula.textContent.trim();
+
+    const select = document.createElement("select");
+    select.className = "status-select";
+
+    const opcoes = ["Aberto", "Em Andamento", "Resolvido"];
+    opcoes.forEach(op => {
+      const option = document.createElement("option");
+      option.value = op;
+      option.textContent = op;
+      if (op === statusAtual) option.selected = true;
+      select.appendChild(option);
+    });
+
+    celula.textContent = "";
+    celula.appendChild(select);
+
+    select.focus();
+
+    select.addEventListener("change", () => {
+      atualizarStatus(celula, select.value);
+    });
+
+    select.addEventListener("blur", () => {
+      atualizarStatus(celula, select.value);
+    });
+  }
+
+  function atualizarStatus(celula, novoStatus) {
+    celula.textContent = novoStatus;
+    celula.className = ""; // limpa classes antigas
+
+    if (novoStatus === "Aberto") celula.classList.add("status-aberto");
+    else if (novoStatus === "Em Andamento") celula.classList.add("status-andamento");
+    else celula.classList.add("status-resolvido");
+
+    celula.onclick = function() { editarStatus(celula); };
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat ADM</title>
+</head>
+<body>
+  <div class="chat-container">
+    
+    <!-- Cabeçalho -->
+    <div class="container">
+      <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+      <div class="logx  o">
+      <span>Usuário Anônimo</span>
+    </div>
+
+    <!-- Corpo do chat -->
+    <div class="chat-body" id="chat-body">
+      <div class="message">
+Não estou conseguindo acessar meus pontos!
+<span>Usuário Anônimo</span>
+      </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="chat-footer">
+      <button id="sendBtn">+</button>
+      <input type="text" id="messageInput" placeholder="Digite uma mensagem...">
+    </div>
+
+  </div>
+  <style>
+      .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        cursor: pointer;
+      }
+      .voltar img {
+        width: 20px;
+        height: 20px;
+      }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #a8d8f0; /* fundo azul claro */
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      border: 2px solid #0077b6;
+    }
+
+    /* Cabeçalho */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background-color: #a8d8f0;
+      border-bottom: 1px solid #333;
+    }
+
+    .chat-header img {
+      width: 24px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .chat-header span {
+      font-weight: bold;
+    }
+
+    /* Área das mensagens */
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background-color: #a8d8f0;
+    }
+
+    .message {
+      max-width: 70%;
+      background-color: #e0e0e0;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .message span {
+      font-size: 10px;
+      position: absolute;
+      top: -12px;
+      right: 10px;
+      color: #333;
+    }
+
+    /* Mensagem do usuário */
+    .user-message {
+      background-color: #d1ffd6;
+      align-self: flex-end;
+    }
+
+    /* Rodapé */
+    .chat-footer {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-top: 1px solid #333;
+      background-color: #a8d8f0;
+    }
+
+    .chat-footer button {
+      background-color: #fff;
+      border: 1px solid #999;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .chat-footer input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+  </style>
+  <script>
+    const sendBtn = document.getElementById("sendBtn");
+    const messageInput = document.getElementById("messageInput");
+    const chatBody = document.getElementById("chat-body");
+
+    function sendMessage() {
+      const text = messageInput.value.trim();
+      if (text !== "") {
+        // cria a div da mensagem
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", "user-message");
+        msgDiv.textContent = text;
+
+        // adiciona no chat
+        chatBody.appendChild(msgDiv);
+
+        // rola para baixo
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        // limpa o campo
+        messageInput.value = "";
+      }
+    }
+
+    // enviar clicando no botão +
+    sendBtn.addEventListener("click", sendMessage);
+
+    // enviar apertando Enter
+    messageInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

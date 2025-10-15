@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Usuários - ADM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f8fb;
+      color: #222;
+    }
+ 
+    header {
+      background: #192710;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+ 
+    h2 {
+      margin: 20px;
+      text-align: center;
+      color: #192710;
+    }
+ 
+    .container {
+      width: 95%;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+ 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+ 
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+ 
+    th {
+      background: #192710;
+      color: white;
+    }
+ 
+    tr:hover {
+      background: #f1f1f1;
+    }
+ 
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+ 
+    .editar { background: #192710; color: white; }
+    .bloquear { background: #ff312a; color: white; }
+    .remover { background: #6c757d; color: white; }
+ 
+    .btn:hover { opacity: 0.8; }
+ 
+    .ativo { color: green; font-weight: bold; }
+    .bloqueado { color: red; font-weight: bold; }
+    .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        text-decoration: none;
+        }
+    .voltar img{
+        width: 20px;
+        height: 20px;
+    }
+  </style>
+</head>
+<body>
+ 
+  <header>
+    <h1>Painel Administrativo</h1>
+  </header>
+ 
+  <h2>Gerenciar Usuários</h2>
+  <div class="container">
+    <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+    <div class="logo">
+ 
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>João Silva</td>
+          <td>joao@email.com</td>
+          <td class="status ativo">Ativo</td>
+          <td>
+            <button class="btn bloquear" onclick="alterarStatus(this)"> Bloquear</button>
+            <button class="btn remover" onclick="removerUsuario(this)"> Remover</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Maria Oliveira</td>
+          <td>maria@email.com</td>
+          <td class="status ativo">Ativo</td>
+          <td>
+            <button class="btn bloquear" onclick="alterarStatus(this)"> Bloquear</button>
+            <button class="btn remover" onclick="removerUsuario(this)"> Remover</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Pedro Santos</td>
+          <td>pedro@email.com</td>
+          <td class="status bloqueado">Bloqueado</td>
+          <td>
+            <button class="btn bloquear" onclick="alterarStatus(this)"> Ativar</button>
+            <button class="btn remover" onclick="removerUsuario(this)"> Remover</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+ 
+  <script>
+    function editarUsuario(nome) {
+      alert("Abrindo edição de dados para: " + nome);
+    }
+ 
+    function alterarStatus(btn) {
+      const row = btn.closest("tr");
+      const statusCell = row.querySelector(".status");
+ 
+      if (statusCell.classList.contains("ativo")) {
+        statusCell.textContent = "Bloqueado";
+        statusCell.classList.remove("ativo");
+        statusCell.classList.add("bloqueado");
+        btn.textContent = " Ativar";
+      } else {
+        statusCell.textContent = "Ativo";
+        statusCell.classList.remove("bloqueado");
+        statusCell.classList.add("ativo");
+        btn.textContent = " Bloquear";
+      }
+    }
+ 
+    function removerUsuario(btn) {
+      const row = btn.closest("tr");
+      const nome = row.querySelector("td:nth-child(2)").textContent;
+      if (confirm("Tem certeza que deseja remover " + nome + "?")) {
+        row.remove();
+      }
+    }
+  </script>
+ 
+</body>
+</html>

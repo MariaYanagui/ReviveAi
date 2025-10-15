@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa com Marcadores</title>
+
+  <!-- CSS do Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    /* ======== ESTILO GERAL ======== */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0 0 15px 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    .map-container {
+      flex: 1;
+      position: relative;
+      margin: 20px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    #map {
+      height: 80vh;
+      width: 100%;
+    }
+
+    /* ======== CAIXA DE BUSCA ======== */
+    .search-box {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .search-box button {
+      background: linear-gradient(to right, #1e5799, #207cca);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mapa com Busca e Marcadores</h1>
+    <p>Pesquise um endereço e adicione marcadores!</p>
+  </header>
+
+  <div class="map-container">
+    <div class="search-box">
+      <input type="text" id="address" placeholder="Digite um endereço..." />
+      <button id="searchBtn">Buscar</button>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <footer>Desenvolvido com ❤️ e Leaflet</footer>
+
+  <!-- JS do Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Inicializa o mapa
+    const map = L.map("map").setView([-23.5505, -46.6333], 13); // São Paulo
+
+    // Adiciona o mapa base
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    // Busca o endereço usando Nominatim (API OpenStreetMap)
+    async function buscarEndereco(query) {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+        query
+      )}`;
+      const response = await fetch(url);
+      const data = await response.json();
+      return data;
+    }
+
+    // Clique no botão de busca
+    document.getElementById("searchBtn").addEventListener("click", async () => {
+      const address = document.getElementById("address").value.trim();
+      if (!address) {
+        alert("Digite um endereço para buscar!");
+        return;
+      }
+
+      const results = await buscarEndereco(address);
+
+      if (results.length === 0) {
+        alert("Endereço não encontrado!");
+        return;
+      }
+
+      const result = results[0];
+      const lat = parseFloat(result.lat);
+      const lon = parseFloat(result.lon);
+
+      // Centraliza o mapa no local
+      map.setView([lat, lon], 15);
+
+      // Adiciona marcador
+      const marker = L.marker([lat, lon]).addTo(map);
+      marker.bindPopup(`<b>${result.display_name}</b>`).openPopup();
+    });
+
+    // Permitir buscar apertando Enter
+    document
+      .getElementById("address")
+      .addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          document.getElementById("searchBtn").click();
+        }
+      });
+  </script>
+</body>
+</html>

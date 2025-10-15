@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Alertas de Manutenção</title>
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eaf6fb;
+      color: #222;
+    }
+ 
+    header {
+      background: #0f3d2e;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+ 
+    h2 {
+      margin: 20px;
+      text-align: center;
+      color: #0f3d2e;
+    }
+ 
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+ 
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+ 
+    th {
+      background: #0f3d2e;
+      color: white;
+    }
+ 
+    .status-pendente {
+      color: red;
+      font-weight: bold;
+    }
+ 
+    .status-andamento {
+      color: orange;
+      font-weight: bold;
+    }
+ 
+    .status-resolvido {
+      color: green;
+      font-weight: bold;
+    }
+ 
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+ 
+    .btn-andamento {
+      background: orange;
+      color: white;
+    }
+ 
+    .btn-resolvido {
+      background: green;
+      color: white;
+    }
+ 
+    .btn:hover {
+      opacity: 0.8;
+    }
+    .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        text-decoration: none;
+    }
+    .voltar img{
+        width: 20px;
+        height: 20px;
+    }
+  </style>
+</head>
+<body>
+ 
+  <header>
+    <h1>Admin - Gerenciar Alertas de Manutenção</h1>
+  </header>
+  <div class="container">
+    <!-- Botão voltar funcional -->
+    <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+  <h2>Alertas Registrados</h2>
+ 
+  <table id="tabelaAlertas">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Morador</th>
+        <th>Descrição</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01/10/2025</td>
+        <td>Maria Silva</td>
+        <td>Poste de luz apagado na Rua X</td>
+        <td class="status-pendente">Pendente</td>
+        <td>
+          <button class="btn btn-andamento" onclick="atualizarStatus(this, 'Em andamento')">Em andamento</button>
+          <button class="btn btn-resolvido" onclick="atualizarStatus(this, 'Resolvido')">Resolvido</button>
+        </td>
+      </tr>
+      <tr>
+        <td>29/09/2025</td>
+        <td>João Pereira</td>
+        <td>Buraco na Av. Central</td>
+        <td class="status-andamento">Em andamento</td>
+        <td>
+          <button class="btn btn-andamento" onclick="atualizarStatus(this, 'Em andamento')">Em andamento</button>
+          <button class="btn btn-resolvido" onclick="atualizarStatus(this, 'Resolvido')">Resolvido</button>
+        </td>
+      </tr>
+      <tr>
+        <td>28/09/2025</td>
+        <td>Ana Costa</td>
+        <td>Vazamento de água na Rua Y</td>
+        <td class="status-resolvido">Resolvido</td>
+        <td>
+          <button class="btn btn-andamento" onclick="atualizarStatus(this, 'Em andamento')">Em andamento</button>
+          <button class="btn btn-resolvido" onclick="atualizarStatus(this, 'Resolvido')">Resolvido</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+ 
+  <script>
+    function atualizarStatus(botao, novoStatus) {
+      let linha = botao.closest("tr");
+      let celulaStatus = linha.querySelector("td:nth-child(4)");
+ 
+      if (novoStatus === "Em andamento") {
+        celulaStatus.textContent = "Em andamento";
+        celulaStatus.className = "status-andamento";
+      } else if (novoStatus === "Resolvido") {
+        celulaStatus.textContent = "Resolvido";
+        celulaStatus.className = "status-resolvido";
+      }
+    }
+  </script>
+ 
+</body>
+</html>

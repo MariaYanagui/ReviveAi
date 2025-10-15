@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Postagem dos Usuários</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+ 
+    body {
+      background-color: #b3d9f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+ 
+    .container {
+      width: 90%;
+      max-width: 420px;
+      background-color: #b3d9f5;
+      border-radius: 10px;
+      padding: 10px;
+    }
+ 
+    .back-btn {
+      font-size: 25px;
+      text-decoration: none;
+      color: black;
+      display: inline-block;
+      margin: 5px 0;
+    }
+ 
+    h1 {
+      text-align: center;
+      font-size: 16px;
+      color: #1c1c1c;
+      margin: 10px 0 20px 0;
+      font-weight: 700;
+    }
+ 
+    .search-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+ 
+    .search-box {
+      flex: 1;
+      background-color: #1c1c1c;
+      color: white;
+      padding: 8px 10px;
+      border-radius: 25px;
+      border: none;
+      font-size: 12px;
+    }
+ 
+    .refresh-btn {
+      background-color: #1c1c1c;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 8px 12px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+ 
+    .card {
+      background-color: #e0e0e0;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+ 
+    .card:hover {
+      transform: scale(1.02);
+    }
+ 
+    .card img {
+      width: 100px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+ 
+    .info {
+      flex: 1;
+    }
+ 
+    .info h3 {
+      font-size: 12px;
+      color: #000;
+      margin-bottom: 3px;
+    }
+ 
+    .info p {
+      font-size: 10px;
+      color: #333;
+    }
+ 
+    .buttons {
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+    }
+ 
+    .btn {
+      padding: 3px 8px;
+      font-size: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      transition: 0.2s;
+    }
+ 
+    .btn:hover {
+      opacity: 0.8;
+    }
+ 
+    .editar {
+      background-color: gray;
+    }
+ 
+    .aprovar {
+      background-color: #4CAF50;
+    }
+ 
+    .recusar {
+      background-color: #c62828;
+    }
+ 
+    footer {
+      text-align: center;
+      font-size: 10px;
+      color: #333;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="#" class="back-btn">←</a>
+    <h1>GERENCIAR POSTAGEM DOS USUÁRIOS</h1>
+ 
+    <div class="search-area">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 PESQUISAR POR TÍTULO, AUTOR OU DATA...">
+      <button class="refresh-btn" id="refreshBtn">⟳</button>
+    </div>
+ 
+    <!-- Cards de postagens -->
+    <div id="postList">
+      <div class="card">
+        <img src="https://cdn.pixabay.com/photo/2020/09/14/09/31/playground-5569675_1280.jpg" alt="Brinquedos quebrados">
+        <div class="info">
+          <h3>BRINQUEDOS QUEBRADOS</h3>
+          <p>Usuário Anônimo 1<br>03/10/2025</p>
+          <div class="buttons">
+            <button class="btn editar">EDITAR</button>
+            <button class="btn aprovar">APROVAR</button>
+            <button class="btn recusar">RECUSAR</button>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="card">
+        <img src="https://cdn.pixabay.com/photo/2021/05/24/18/40/court-6280815_1280.jpg" alt="Quadra com muito mato">
+        <div class="info">
+          <h3>QUADRA COM MUITO MATO, ESTÁ MUITO RUIM DE UTILIZAR</h3>
+          <p>Usuário Anônimo 2<br>05/10/2025</p>
+          <div class="buttons">
+            <button class="btn editar">EDITAR</button>
+            <button class="btn aprovar">APROVAR</button>
+            <button class="btn recusar">RECUSAR</button>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="card">
+        <img src="https://cdn.pixabay.com/photo/2021/05/09/20/52/playground-6240024_1280.jpg" alt="Parquinho com mato alto">
+        <div class="info">
+          <h3>PARQUINHO COM MATO ALTO</h3>
+          <p>Usuário Anônimo 3<br>07/10/2025</p>
+          <div class="buttons">
+            <button class="btn editar">EDITAR</button>
+            <button class="btn aprovar">APROVAR</button>
+            <button class="btn recusar">RECUSAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <footer>
+      REVIVEAÍ © 2025
+    </footer>
+  </div>
+ 
+  <script>
+    // --- Função de pesquisa ---
+    const searchInput = document.getElementById('searchInput');
+    const postList = document.getElementById('postList');
+    const cards = postList.getElementsByClassName('card');
+ 
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      Array.from(cards).forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        if (title.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+ 
+    // --- Botão de atualizar ---
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      Array.from(cards).forEach(card => card.style.display = 'flex');
+      alert('Lista de postagens atualizada!');
+    });
+ 
+    // --- Funções dos botões ---
+    document.querySelectorAll('.editar').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Abrindo editor de postagem...');
+      });
+    });
+ 
+    document.querySelectorAll('.aprovar').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        card.style.border = '2px solid #4CAF50';
+        alert('Postagem aprovada com sucesso!');
+      });
+    });
+ 
+    document.querySelectorAll('.recusar').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        card.style.border = '2px solid #c62828';
+        alert('Postagem recusada.');
+      });
+    });
+  </script>
+</body>
+</html>

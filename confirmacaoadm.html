@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Confirmação</title>
+<style>
+  body {
+    font-family: 'Petrona', serif;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .container {
+    background-color: #acd7f2;
+    width: 90%;
+    max-width: 400px;
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  img {
+    width: 150px;
+    margin-bottom: 20px;
+  }
+
+  h1, h3 {
+    color: #000;
+  }
+
+  .ticket {
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .ticket strong {
+    color: #000;
+  }
+  .voltar {
+      color: #ACD7F2;
+    padding: 8px 120px;
+    border-radius: 5px;
+    }
+    .voltar img{
+        width: 20px;
+        height: 20px;
+    }
+</style>
+</head>
+<body>
+  
+<div class="container">
+    <a href="inicioadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+    <img src="logo_versao01_preenchida.png" alt="Logo ReviveAI">
+    <h1>Seu ingresso está reservado!</h1>
+    <h3>Para retirar basta ir até o Supermercado Golfinho mais perto de você e apresentar o ticket!</h3>
+
+    <div id="ticket-info" class="ticket"></div>
+  </div>
+
+  <script>
+    const ticketData = JSON.parse(localStorage.getItem('ticket'));
+
+    if (ticketData) {
+      document.getElementById('ticket-info').innerHTML = `
+        <strong>Tipo:</strong> ${ticketData.tipo}<br>
+        <strong>Data:</strong> ${ticketData.data}<br>
+        <strong>Horário:</strong> ${ticketData.hora}
+      `;
+    } else {
+      document.getElementById('ticket-info').innerHTML = `
+        <em>Nenhum ticket encontrado.</em>
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #a4cde2; /* azul claro */
+      padding: 15px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .back-btn, .menu-btn {
+      font-size: 22px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-weight: bold;
+    }
+
+    /* Barra de busca */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 20px;
+    }
+
+    .search-bar input {
+      width: 90%;
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: none;
+      background: #1b2d16;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .search-bar input::placeholder {
+      color: #ddd;
+    }
+
+    /* Lista de usuários */
+    .user-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #d9d9d9;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .user-icon {
+      margin-right: 10px;
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn {
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* Botão Editar Ranking */
+    .edit-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 12px 24px;
+      background: #1b2d16;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .voltar {
+        align-self: flex-start;
+        margin-bottom: 20px;
+        color: #ACD7F2;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 200px;
+        text-decoration: none;
+      }
+      .voltar img {
+        width: 20px;
+        height: 20px;
+      }
+  </style>
+</head>
+<body>
+    <div class="container">
+        <a href="rankingadm.html" class="voltar" onclick="history.back();"> <img src="voltar.png" alt=></a>
+        <div class="logo">
+  <div class="search-bar">
+    <input type="text" placeholder="Pesquise usuários...">
+  </div>
+
+  <div class="user-card">
+    <div class="user-left">
+      <span class="user-icon">🏅</span>
+      <span>ANÔNIMO 1</span>
+    </div>
+    <a href="addpontosadm.html">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg> </div>
+  </a>
+  <div class="user-card">
+    <div class="user-left">
+      <span class="user-icon">🏅</span>
+      <span>ANÔNIMO 2</span>
+    </div>
+    <a href="addpontosadm.html">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg> </div>
+  </a>
+  <div class="user-card">
+    <div class="user-left">
+      <span class="user-icon">🏅</span>
+      <span>ANÔNIMO 3</span>
+    </div>
+    <a href="addpontosadm.html">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg> </div>
+  </a>
+  <form id="editar" action="inicioadm.html" method="GET">
+
+  <button class="edit-btn">Salvar</button>
+</body>
+</html>
